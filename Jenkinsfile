@@ -16,30 +16,32 @@ pipeline {
             }
         }
     
-        stage ("terraform init") {
+        stage('Terraform Init') {
             steps {
-                sh ("terraform init -reconfigure") 
+                sh 'terraform init -reconfigure'
             }
         }
         
-        stage ("plan") {
+        stage('Terraform Plan') {
             steps {
-                sh ('terraform plan') 
+                sh 'terraform plan'
             }
         }
 
-        stage (" Action") {
+        stage('Action') {
             steps {
                 script {
                     switch (params.ACTION) {
                         case 'apply':
                             echo 'Executing Apply...'
-                            sh "terraform apply --auto-approve"
+                            sh 'terraform apply --auto-approve'
                             break
+
                         case 'destroy':
                             echo 'Executing Destroy...'
-                            sh "terraform destroy --auto-approve"
+                            sh 'terraform destroy --auto-approve'
                             break
+
                         default:
                             error 'Unknown action'
                     }
